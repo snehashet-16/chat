@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Chatbot</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: #f0f0f0;
+        }
+
+        .chat-container {
+            max-width: 400px;
+            margin: 50px auto;
+            background: white;
+            border-radius: 10px;
+            padding: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        .chat-box {
+            height: 300px;
+            overflow-y: auto;
+            border-bottom: 1px solid #ccc;
+            padding: 10px;
+        }
+
+        .input-box {
+            display: flex;
+            margin-top: 10px;
+        }
+
+        input {
+            flex: 1;
+            padding: 10px;
+        }
+
+        button {
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        .user {
+            text-align: right;
+            color: blue;
+        }
+
+        .bot {
+            text-align: left;
+            color: green;
+        }
+
+        @media (max-width: 500px) {
+            .chat-container {
+                margin: 10px;
+                width: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="chat-container">
+    <h3>🤖 Chatbot</h3>
+
+    <div class="chat-box" id="chatBox"></div>
+
+    <div class="input-box">
+        <input type="text" id="userInput" placeholder="Type message...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script>
+function botResponse(input) {
+    input = input.toLowerCase();
+
+    if (input.includes("hi") || input.includes("hello")) {
+        return "Hello! How can I help you?";
+    } else if (input.includes("name")) {
+        return "I am a simple chatbot.";
+    } else if (input.includes("time")) {
+        return new Date().toLocaleTimeString();
+    } else if (input.includes("bye")) {
+        return "Goodbye!";
+    } else {
+        return "I didn't understand.";
+    }
+}
+
+function sendMessage() {
+    let input = document.getElementById("userInput").value;
+    if (!input) return;
+
+    let chatBox = document.getElementById("chatBox");
+
+    chatBox.innerHTML += `<div class="user">You: ${input}</div>`;
+
+    let response = botResponse(input);
+    chatBox.innerHTML += `<div class="bot">Bot: ${response}</div>`;
+
+    document.getElementById("userInput").value = "";
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+</script>
+
+</body>
+</html>
